@@ -297,11 +297,14 @@ The two sentences MUST explicitly name "${randomConflict.title}" and "${randomCo
   }
 }
 setInterval(async () => {
+  const receiverApiKey = process.env.RECEIVER_API_KEY;
+  if (!receiverApiKey) return;
+  const fogsafeBaseUrl = (process.env.FOGSAFE_URL || "https://iot-railway.onrender.com").replace(/\/$/, "");
   try {
-    const response = await fetch("https://iot-railway.onrender.com/api/v1/signals/SIG001/status", {
-      headers: { "X-API-Key": process.env.RECEIVER_API_KEY || "38f3943247bdd7e617cb12ca745cf0464b6b777170243b8088b89e519e9d9c79" }
+    const response = await fetch(`${fogsafeBaseUrl}/api/v1/signals/SIG001/status`, {
+      headers: { "X-API-Key": receiverApiKey }
     });
-    if (!response.ok) throw new Error(`HTTP error! status: `);
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
     const json = await response.json();
     const newAspect = json.data.status === "OFFLINE" ? "RED" : json.data.currentAspect;

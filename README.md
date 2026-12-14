@@ -55,25 +55,31 @@ Trackside ESP32/LoRa nodes publish live lamp aspects through HTTP polling into R
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Riturajsinha04/Railgaurd-AI.git
-cd Railgaurd-AI
+git clone https://github.com/rishav-raj-genx/RailGuard-AI.git
+cd RailGuard-AI
 ```
 
 ### 2. Create a `.env` file
 
-Create a `.env` file in the project root with the following values:
+Copy `.env.example` to `.env` and set your own credentials:
+
+```bash
+cp .env.example .env
+```
 
 ```env
-GEMINI_API_KEY=your_key_here
+GEMINI_API_KEY=your_gemini_api_key
 FOGSAFE_URL=https://iot-railway.onrender.com
-RECEIVER_API_KEY=38f3943247bdd7e617cb12ca745cf0464b6b777170243b8088b89e519e9d9c79
+RECEIVER_API_KEY=your_receiver_api_key
 PORT=3001
 ```
+
+> **Security Note:** Do not commit `.env` files or API keys. Leave `RECEIVER_API_KEY` unset locally if you do not need remote FogSafe signal polling.
 
 ### 3. Install dependencies
 
 ```bash
-npm install
+pnpm install
 ```
 
 The project uses `concurrently` to run the frontend and backend development processes together.
@@ -81,14 +87,37 @@ The project uses `concurrently` to run the frontend and backend development proc
 ### 4. Start RailGuard AI
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 This starts the Vite client on **port 5173** and the Socket.io/WebSocket server on **port 3001**.
 
+### 5. Build & Test
+
+```bash
+# Production frontend bundle
+pnpm build
+
+# Unit tests (conflict engine)
+pnpm test
+
+# Full Socket.io + REST E2E verification (requires server running on port 3001)
+pnpm server &
+pnpm test:e2e
+```
+
+## Hardware & Companion Modules
+
+- `FogSafe_Receiver/` and `FogSafe_Signal/`: KiCad PCB schematics, layouts, and Gerber manufacturing files for trackside/cab ESP32 + LoRa signal nodes.
+- **Deployment Note:** RailGuard AI relies on a stateful Node.js + Socket.io engine (`server.js`) and `GEMINI_API_KEY` for real-time multi-role state synchronization, so it is designed for local demonstration or full-stack Node hosting rather than static GitHub Pages.
+
 ## The Demo Walkthrough (Where to Look)
 
-- [http://localhost:5173/](http://localhost:5173/) — **Master Dashboard**
-- [http://localhost:5173/occ](http://localhost:5173/occ) — **Test the SLA Breach AI Arbitrator here.**
-- [http://localhost:5173/pilot](http://localhost:5173/pilot) — **Loco-Pilot HUD (hardware syncs here).**
-- [http://localhost:5173/tt](http://localhost:5173/tt) and [http://localhost:5173/passenger](http://localhost:5173/passenger) — **Test the B2C Seat Swap firewall here.**
+- `http://localhost:5173/` — **Master Dashboard**
+- `http://localhost:5173/occ` — **Test the SLA Breach AI Arbitrator here.**
+- `http://localhost:5173/pilot` — **Loco-Pilot HUD (hardware syncs here).**
+- `http://localhost:5173/tt` and `http://localhost:5173/passenger` — **Test the B2C Seat Swap firewall here.**
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

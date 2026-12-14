@@ -5,16 +5,18 @@
   "type": "module",
   "packageManager": "pnpm@11.21.0",
   "scripts": {
-  "compile:data": "tsc --ignoreConfig --target ESNext --module ESNext --moduleResolution bundler --skipLibCheck --outDir src/data src/data/*.ts",
-  "dev": "pnpm run compile:data && concurrently --kill-others-on-fail --names SERVER,CLIENT --prefix-colors cyan,green \"npm run server\" \"npm run client\"",
-  "client": "vite",
-  "server": "PORT=3001 node server.js",
-  "build": "npm run compile:data && vite build",
-  "preview": "vite preview",
-  "test": "node test_e2e.js",
-  "typecheck": "tsc --noEmit"
-},
+    "compile:data": "tsc --ignoreConfig --target ESNext --module ESNext --moduleResolution bundler --skipLibCheck --outDir src/data src/data/*.ts",
+    "dev": "pnpm compile:data && concurrently --kill-others-on-fail --names SERVER,CLIENT --prefix-colors cyan,green \"pnpm server\" \"pnpm client\"",
+    "client": "vite",
+    "server": "PORT=3001 node server.js",
+    "build": "pnpm compile:data && vite build",
+    "preview": "vite preview",
+    "test": "node test/conflictEngine.test.js",
+    "test:e2e": "node test_e2e.js",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
+    "@google/genai": "^1.52.0",
     "cors": "^2.8.5",
     "express": "^4.21.2",
     "framer-motion": "^13.1.1",
@@ -27,10 +29,12 @@
     "three": "^0.185.1"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^10.0.5",
+    "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^6.0.1"
   }
